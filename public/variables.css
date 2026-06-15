@@ -1,0 +1,33 @@
+:root {
+  --color-fondo: #f5efe6;
+  --color-superficie: #fffdf8;
+  --color-texto: #2a1f1a;
+  --color-texto-suave: #6b5d54;
+  --color-primario: #b8553a;
+  --color-primario-oscuro: #8e3f29;
+  --color-acento: #d4a574;
+  --color-borde: #e8ddd0;
+
+  --color-error: #b91c1c;
+  --color-error-fondo: #fdf0ed;
+  --color-exito: #2d6a4f;
+  --color-exito-fondo: #e8f3ec;
+
+  --fuente-titulo: 'Fraunces', Georgia, serif;
+  --fuente-cuerpo: 'Manrope', system-ui, sans-serif;
+
+  --espacio-xs: 0.5rem;
+  --espacio-sm: 1rem;
+  --espacio-md: 1.5rem;
+  --espacio-lg: 2.5rem;
+  --espacio-xl: 4rem;
+
+  --radio-sm: 8px;
+  --radio-md: 12px;
+  --radio-lg: 20px;
+  --sombra-sm: 0 2px 8px rgba(42, 31, 26, 0.06);
+  --sombra-md: 0 10px 30px rgba(42, 31, 26, 0.08);
+  --sombra-lg: 0 20px 50px rgba(42, 31, 26, 0.12);
+
+  --transicion: 0.25s ease;
+}

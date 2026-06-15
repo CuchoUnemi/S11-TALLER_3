@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Administrador</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --danger: #EF4444;
+      --danger-hover: #DC2626;
+      --bg: #F3F4F6;
+      --surface: #FFFFFF;
+      --text: #111827;
+      --text-muted: #6B7280;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background: linear-gradient(135deg, #f6f8fb 0%, #e5e9f0 100%);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .dashboard {
+      background: var(--surface);
+      width: 100%;
+      max-width: 1100px;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      border-bottom: 2px solid #F3F4F6;
+      padding-bottom: 20px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(to right, #111827, #4F46E5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header .back-btn {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s;
+    }
+
+    .header .back-btn:hover { color: var(--primary); }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 12px;
+    }
+
+    th {
+      text-align: left;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0 20px 10px;
+    }
+
+    tr.row-data {
+      background: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+      transition: all 0.2s ease;
+    }
+
+    tr.row-data:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+
+    td {
+      padding: 20px;
+      font-size: 15px;
+      border-top: 1px solid #f3f4f6;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    td:first-child { border-left: 1px solid #f3f4f6; border-radius: 12px 0 0 12px; font-weight: 500;}
+    td:last-child { border-right: 1px solid #f3f4f6; border-radius: 0 12px 12px 0; }
+
+    .badge {
+      background: #EEF2FF;
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .badge-diario { background: #FEF3C7; color: #D97706; }
+    .badge-semanal { background: #EEF2FF; color: #4F46E5; }
+    .badge-mensual { background: #D1FAE5; color: #059669; }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-edit { background: #EEF2FF; color: var(--primary); }
+    .btn-edit:hover { background: var(--primary); color: white; transform: translateY(-1px); }
+
+    .btn-delete { background: #FEF2F2; color: var(--danger); }
+    .btn-delete:hover { background: var(--danger); color: white; transform: translateY(-1px); }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(17, 24, 39, 0.4);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: white;
+      width: 100%;
+      max-width: 450px;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+      transform: scale(0.95) translateY(20px);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .modal-overlay.active .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: var(--text);
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      background: #F9FAFB;
+    }
+
+    .input-group input:focus, .input-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+      background: white;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn-save {
+      flex: 1;
+      background: var(--primary);
+      color: white;
+      padding: 12px;
+      font-size: 14px;
+      box-shadow: 0 4px 6px rgba(79, 70, 229, 0.2);
+    }
+    
+    .btn-save:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 6px 12px rgba(79, 70, 229, 0.3); }
+
+    .btn-cancel {
+      flex: 1;
+      background: #F3F4F6;
+      color: var(--text);
+      padding: 12px;
+      font-size: 14px;
+    }
+    
+    .btn-cancel:hover { background: #E5E7EB; }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard">
+    <div class="header">
+      <h1>Panel Administrativo</h1>
+      <a href="/" class="back-btn">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        Volver a la web
+      </a>
+    </div>
+
+    <table id="tabla-suscriptores">
+      <thead>
+        <tr>
+          <th>Suscriptor</th>
+          <th>Correo Electrónico</th>
+          <th>Frecuencia</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- JS inyectará las filas -->
+      </tbody>
+    </table>
+  </div>
+
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <h2>Editar Suscriptor</h2>
+      <form id="editForm">
+        <input type="hidden" id="editId">
+        
+        <div class="input-group">
+          <label>Nombre Completo</label>
+          <input type="text" id="editNombre" required>
+        </div>
+        
+        <div class="input-group">
+          <label>Correo Electrónico</label>
+          <input type="email" id="editCorreo" required>
+        </div>
+        
+        <div class="input-group">
+          <label>Clave</label>
+          <input type="text" id="editClave" required>
+        </div>
+        
+        <div class="input-group">
+          <label>Frecuencia de Envío</label>
+          <select id="editFrecuencia" required>
+            <option value="diario">Boletín Diario</option>
+            <option value="semanal">Boletín Semanal</option>
+            <option value="mensual">Boletín Mensual</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-cancel" onclick="closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-save">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

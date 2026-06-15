@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web de Cucho — Boletín</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="contenedor">
+      <p class="encabezado__edicion">Edición Nº 12 · Mayo 2026</p>
+      <h1 class="encabezado__titulo">
+        Web de <em>Cucho</em>
+      </h1>
+      <p class="encabezado__subtitulo">
+        Un boletín simple y directo, cada cierto tiempo en tu correo.
+      </p>
+
+      <nav class="navegacion">
+        <a href="#sobre">Sobre nosotros</a>
+        <a href="#suscripcion">Suscribirse</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <article id="sobre" class="sobre">
+      <span class="sobre__etiqueta">¿Qué es esto?</span>
+      <h2 class="sobre__titulo">Historias, ideas y enlaces curados.</h2>
+      <p class="sobre__texto">
+        Web de Cucho es un espacio sin algoritmos ni notificaciones.
+        Llega directo a tu correo con la frecuencia que tú elijas:
+        diaria, semanal o mensual. Sin spam, sin enredos.
+      </p>
+    </article>
+
+    <section id="suscripcion" class="suscripcion">
+      <div class="suscripcion__cabecera">
+        <h2>Suscríbete</h2>
+        <p>Completa el formulario y te enviamos la próxima edición.</p>
+      </div>
+
+      <form id="formulario" action="/api/suscriptores" method="POST" novalidate>
+
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre"
+                 placeholder="Tu nombre" required minlength="3">
+          <small class="campo__error" id="errorNombre"></small>
+        </div>
+
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" name="correo"
+                 placeholder="tucorreo@ejemplo.com" required>
+          <small class="campo__error" id="errorCorreo"></small>
+        </div>
+
+        <div class="campo">
+          <label for="clave">Contraseña</label>
+          <div class="campo__clave">
+            <input type="password" id="clave" name="clave"
+                   placeholder="Mínimo 6 caracteres" required minlength="6">
+            <button type="button" class="boton-ojo" id="botonOjo"
+                    aria-label="Mostrar contraseña">
+              <svg id="iconoOjo" width="20" height="20" viewBox="0 0 24 24"
+                   fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <small class="campo__error" id="errorClave"></small>
+        </div>
+
+        <fieldset class="campo">
+          <legend>¿Con qué frecuencia?</legend>
+          <div class="opciones">
+            <label class="opcion">
+              <input type="radio" name="frecuencia" value="diaria" required>
+              <span>Diaria</span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="frecuencia" value="semanal">
+              <span>Semanal</span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="frecuencia" value="mensual">
+              <span>Mensual</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="terminos">
+          <input type="checkbox" id="terminos" name="terminos" required>
+          <span>Acepto recibir correos y los términos del servicio.</span>
+        </label>
+
+        <button type="submit" class="boton-enviar" id="botonEnviar">
+          <span>Suscribirme</span>
+        </button>
+
+        <div class="mensaje" id="mensaje" role="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p><em>Hecho con cariño</em> · Web de Cucho © 2026</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
