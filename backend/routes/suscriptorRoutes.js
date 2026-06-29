@@ -7,12 +7,16 @@ const {
   obtenerSuscriptores, 
   obtenerSuscriptor, 
   actualizarSuscriptor, 
-  eliminarSuscriptor 
+  eliminarSuscriptor,
+  consultarPorToken,
+  iniciarSesion
 } = require('../controllers/suscriptorController');
 
 // Definir las rutas
 router.post('/', crearSuscriptor);
+router.post('/login', iniciarSesion);
 router.get('/', obtenerSuscriptores);
+router.get('/buscar-por-token/:token', consultarPorToken);
 router.get('/:id', obtenerSuscriptor);
 router.put('/:id', actualizarSuscriptor);
 router.delete('/:id', eliminarSuscriptor);

@@ -6,6 +6,8 @@ const suscriptorSchema = new mongoose.Schema({
   clave: { type: String, required: true },
   frecuencia: { type: String, required: true },
   terminos: { type: Boolean, required: true },
+  token: { type: String },
+  creadoPor: { type: String },
   fechaSuscripcion: { type: Date, default: Date.now }
 });
 
